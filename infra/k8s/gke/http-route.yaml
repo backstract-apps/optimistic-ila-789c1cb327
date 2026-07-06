@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: optimistic-ila-789c1cb327-route
+  namespace: apps-prod
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /ap-southeast-1-backstractelb-a62030-coll-420e87b3cd8841a19471f96f39ad8ed3
+      backendRefs:
+        - name: optimistic-ila-789c1cb327-srv
+          port: 80

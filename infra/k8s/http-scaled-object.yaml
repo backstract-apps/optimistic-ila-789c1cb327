@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: optimistic-ila-789c1cb327-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-a62030-coll-420e87b3cd8841a19471f96f39ad8ed3/ # e.g. /infallible-naveen-... optimistic-ila-789c1cb327/
+  scaleTargetRef:
+    name: optimistic-ila-789c1cb327-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: optimistic-ila-789c1cb327-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
